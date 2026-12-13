@@ -1,0 +1,9 @@
+scikit-learn==1.10.0
+
+pandas>=2.2
+joblib>=1.4
+flask>=3.0
+
+# Colab:
+# matplotlib>=3.8
+# jupyter
