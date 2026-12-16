@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#203884">
+    <title>SpOtter | Find Your Study Spot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* subtle blueprint background */
+        body.welcome-page {
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(rgba(32, 56, 132, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(32, 56, 132, 0.035) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: center center;
+        }
+
+        /* main hero layout */
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 90px);
+            position: relative;
+        }
+
+        .landing-hero {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: 48px;
+            width: 100%;
+            flex: 1;
+            margin: 0 auto;
+            padding: 35px 0;
+        }
+
+        /* text section */
+        .landing-copy {
+            width: 100%;
+            max-width: 560px;
+            justify-self: center;
+        }
+
+        .landing-copy .eyebrow {
+            margin-bottom: 18px;
+        }
+
+        .landing-copy h2 {
+            margin-bottom: 20px;
+        }
+
+        .landing-description {
+            max-width: 480px;
+            line-height: 1.8;
+        }
+
+        .landing-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .landing-note {
+            margin-top: 22px;
+        }
+
+        /* mascot section */
+        .landing-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            justify-self: center;
+            width: 100%;
+            max-width: 520px;
+            min-height: 460px;
+            padding: 20px;
+            overflow: hidden;
+            background: rgba(232, 238, 255, 0.2);
+            border: 1.5px solid rgba(54, 98, 243, 0.35);
+            border-radius: 18px;
+        }
+
+        .mascot {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            max-height: 440px;
+            object-fit: contain;
+            opacity: 0;
+            transform: translateY(220px);
+            animation:
+                mascot-pop-up 1.1s cubic-bezier(.2, .8, .3, 1.15) 0.2s forwards,
+                mascot-float 3s ease-in-out 1.5s infinite;
+        }
+
+        @keyframes mascot-pop-up {
+            0% {
+                opacity: 0;
+                transform: translateY(220px);
+            }
+
+            75% {
+                opacity: 1;
+                transform: translateY(-14px);
+            }
+
+            90% {
+                transform: translateY(5px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes mascot-float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        /* footer */
+        .welcome-container footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 0;
+            margin-top: auto;
+            border-top: 1px solid rgba(32, 56, 132, 0.12);
+        }
+
+        /* tablet */
+        @media (max-width: 850px) {
+            .welcome-container {
+                min-height: calc(100vh - 80px);
+            }
+
+            .landing-hero {
+                gap: 24px;
+            }
+
+            .landing-visual {
+                min-height: 360px;
+                max-width: 400px;
+            }
+
+            .mascot {
+                max-width: 340px;
+                max-height: 360px;
+            }
+        }
+
+        /* mobile */
+        @media (max-width: 600px) {
+            body.welcome-page {
+                background-size: 24px 24px;
+            }
+
+            .welcome-container {
+                min-height: auto;
+            }
+
+            .landing-hero {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 35px 0 20px;
+            }
+
+            .landing-copy {
+                max-width: 100%;
+                text-align: center;
+            }
+
+            .landing-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .landing-actions {
+                justify-content: center;
+            }
+
+            .landing-visual {
+                min-height: 280px;
+                max-width: 340px;
+                padding: 12px;
+            }
+
+            .mascot {
+                width: 85%;
+                max-width: 280px;
+                max-height: 280px;
+            }
+
+            .welcome-container footer {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mascot {
+                opacity: 1;
+                transform: none;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="welcome-page">
+
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="SpOtter home">
+            <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="SpOtter"
+                class="brand-logo"
+            >
+        </a>
+
+        <nav>
+            <a class="active" href="/">Home</a>
+            <a href="/rooms">Room Availability</a>
+            <a href="/about">About Us</a>
+        </nav>
+    </header>
+
+    <main class="container welcome-container page-enter">
+
+        <section class="landing-hero">
+
+            <div class="landing-copy">
+
+                <p class="eyebrow">THREE DUDES. ONE VISION.</p>
+
+                <h2>A spot to focus. Less time searching.</h2>
+
+                <p class="landing-description">
+                    Finding a place to study shouldn't be another
+                    thing to worry about. Let SpOtter help you spot
+                    your next study space.
+                </p>
+
+                <div class="landing-actions">
+
+                    <a class="primary-link" href="/rooms">
+                        Find Your Spot
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="secondary-link" href="/about">
+                        Meet the Team
+                    </a>
+
+                </div>
+
+                <p class="landing-note">
+                    No account needed. Just explore.
+                </p>
+
+            </div>
+
+            <div class="landing-visual" aria-hidden="true">
+
+                <img
+                    class="mascot"
+                    src="{{ url_for('static', filename='images/mascot.png') }}"
+                    alt=""
+                >
+
+            </div>
+
+        </section>
+
+        <footer>
+            <span>SpOtter · Find your spot.</span>
+            <span>Built with a vision by Lutrivia.</span>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/page-transition.js') }}"></script>
+
+</body>
+</html>

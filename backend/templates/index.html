@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#203884">
+    <title>SpOtter | Room Availability</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="SpOtter home">
+            <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="SpOtter"
+                class="brand-logo"
+            >
+        </a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a class="active" href="/rooms">Room Availability</a>
+            <a href="/about">About Us</a>
+        </nav>
+    </header>
+
+    <main class="container page-enter">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">OTTER SOFTWARE SYSTEMS</p>
+                <h2>Find your next spot.</h2>
+            </div>
+        </section>
+
+        <section class="filters panel">
+            <div class="filter-grid">
+                <label>
+                    <span>Starting date</span>
+                    <input type="date" id="startDate">
+                </label>
+
+                <label>
+                    <span>Forecast duration</span>
+                    <select id="forecastDays">
+                        <option value="1">1 day</option>
+                        <option value="3">3 days</option>
+                        <option value="5">5 days</option>
+                        <option value="7" selected>7 days</option>
+                    </select>
+                </label>
+
+                <label>
+                    <span>From</span>
+                    <select id="startHour"></select>
+                </label>
+
+                <label>
+                    <span>Until</span>
+                    <select id="endHour"></select>
+                </label>
+
+                <button id="generateButton">
+                    Spot your room's availability!
+                </button>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="results-heading">
+                <div class="results-title">
+                    <h3>Room availability</h3>
+                    <p class="subtitle" id="selectedDateLabel">
+                        Choose a date to view predictions.
+                    </p>
+                </div>
+            </div>
+
+            <div id="dateTabs" class="date-tabs"></div>
+
+            <div class="legend">
+                <span>
+                    <i class="legend-dot high"></i>
+                    High availability
+                </span>
+
+                <span>
+                    <i class="legend-dot medium"></i>
+                    Moderate
+                </span>
+
+                <span>
+                    <i class="legend-dot low"></i>
+                    Low availability
+                </span>
+            </div>
+
+            <div id="roomGrid" class="room-grid">
+                <div class="empty-state">
+                    Generate a forecast to see room availability.
+                </div>
+            </div>
+
+            <p id="resultMessage" class="result-message"></p>
+        </section>
+
+        <footer>
+            <span>SpOtter · PLM Room Finder</span>
+            <span>Developed by Lutrivia</span>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/page-transition.js') }}"></script>
+
+</body>
+</html> 

@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#203884">
+    <title>SpOtter | About Lutrivia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="SpOtter home">
+            <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="SpOtter"
+                class="brand-logo"
+            >
+        </a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/rooms">Room Availability</a>
+            <a class="active" href="/about">About Us</a>
+        </nav>
+    </header>
+
+    <main class="container page-enter">
+
+        <section class="about-page-heading">
+            <p class="eyebrow">A Group. a <i>Tissue</i>, a vision.</p>
+            <h2>Meet the people behind SpOtter.</h2>
+            <p class="subtitle">
+                We envisioned it. We brought it to life
+            </p>
+        </section>
+
+        <section class="about-section">
+
+            <div class="team-grid">
+
+                <article class="team-card">
+                    <div class="team-photo">
+                        <img
+                            src="{{ url_for('static', filename='images/cyrus.jpg') }}"
+                            alt="Cyrus Kent B. De Guzman"
+                        >
+                    </div>
+
+                    <div class="team-info">
+                        <p class="team-role">TECH / BACKEND</p>
+                        <h4>Cyrus Kent B. De Guzman</h4>
+                        <p class="team-description">
+                            Responsible for the technical development and backend
+                            implementation of SpOtter.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-photo">
+                        <img
+                            src="{{ url_for('static', filename='images/sean.jpg') }}"
+                            alt="Sean Andrei Sarmiento"
+                        >
+                    </div>
+
+                    <div class="team-info">
+                        <p class="team-role">OPERATIONS / ML</p>
+                        <h4>Sean Andrei Sarmiento</h4>
+                        <p class="team-description">
+                            Handles project operations and the machine learning
+                            component behind the room predictions.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-photo">
+                        <img
+                            src="{{ url_for('static', filename='images/troi.jpg') }}"
+                            alt="Troi Zaymon B. Limin"
+                        >
+                    </div>
+
+                    <div class="team-info">
+                        <p class="team-role">CREATIVES / MARKETING</p>
+                        <h4>Troi Zaymon B. Limin</h4>
+                        <p class="team-description">
+                            Leads the creative direction, visual identity, and
+                            marketing of the project.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="team-signature">
+                <span class="signature-line"></span>
+
+                <div>
+                    <strong>LUTRIVIA</strong>
+                    <p>Three dudes with a vision.</p>
+                </div>
+
+                <span class="signature-line"></span>
+            </div>
+
+        </section>
+
+        <section class="about-return">
+            <div>
+                <p class="eyebrow">READY TO FIND A ROOM?</p>
+                <h3>Let's find your next study spot.</h3>
+            </div>
+
+            <a href="/rooms" class="primary-link">
+                Explore availability
+                <span aria-hidden="true">→</span>
+            </a>
+        </section>
+
+        <footer>
+            <span>SpOtter · Room Finder</span>
+            <span>Developed by Lutrivia</span>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/page-transition.js') }}"></script>
+
+</body>
+</html>
